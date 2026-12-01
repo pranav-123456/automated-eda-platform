@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoEDA — Automated Exploratory Data Analysis</title>
+  <meta name="description" content="Upload a CSV or ZIP and get an instant automated exploratory data analysis: overview, data-quality issues, missing-value fixes, relationships and interactive charts.">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">◆</span> AutoEDA</div>
+    <div class="top-actions hidden" id="topActions">
+      <span id="datasetName" class="ds-name"></span>
+      <button id="btnReset" class="btn ghost" title="Undo all cleaning steps">Reset to original</button>
+      <button id="btnDownload" class="btn">Download cleaned CSV</button>
+      <button id="btnNew" class="btn ghost">New dataset</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="uploadView" class="upload-view">
+      <div class="hero">
+        <h1>Automated EDA for any dataset</h1>
+        <p class="lead">Upload a CSV or a ZIP of CSVs. AutoEDA profiles every column, flags data-quality issues, recommends fixes for missing values, suggests relationships worth exploring and draws the charts for you.</p>
+        <label id="dropZone" class="drop-zone">
+          <input type="file" id="fileInput" accept=".csv,.tsv,.txt,.zip" hidden>
+          <div class="dz-icon">⬆</div>
+          <div><strong>Drop a file here</strong> or click to browse</div>
+          <div class="muted">CSV · TSV · ZIP (containing CSV files)</div>
+        </label>
+        <div id="zipPicker" class="zip-picker hidden">
+          <label for="zipSelect">This ZIP contains several data files. Choose one:</label>
+          <div class="row"><select id="zipSelect"></select><button id="zipLoad" class="btn">Analyze</button></div>
+        </div>
+        <div id="uploadError" class="error hidden"></div>
+        <div id="loading" class="loading hidden"><span class="spinner"></span> Analyzing your data…</div>
+        <div class="or"><span>or</span></div>
+        <button id="btnSample" class="btn ghost">Try a sample dataset</button>
+        <p class="privacy muted">🔒 Everything runs in your browser. Your data never leaves your device.</p>
+      </div>
+    </section>
+
+    <section id="appView" class="hidden">
+      <nav class="tabs" id="tabs">
+        <button data-tab="overview" class="active">Overview</button>
+        <button data-tab="quality">Data Quality <span class="pill" id="qualityCount"></span></button>
+        <button data-tab="missing">Missing Values <span class="pill" id="missingCount"></span></button>
+        <button data-tab="relationships">Relationships</button>
+        <button data-tab="builder">Chart Builder</button>
+        <button data-tab="table">Data Table</button>
+      </nav>
+      <div class="tab-panel" id="tab-overview"></div>
+      <div class="tab-panel hidden" id="tab-quality"></div>
+      <div class="tab-panel hidden" id="tab-missing"></div>
+      <div class="tab-panel hidden" id="tab-relationships"></div>
+      <div class="tab-panel hidden" id="tab-builder"></div>
+      <div class="tab-panel hidden" id="tab-table"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
